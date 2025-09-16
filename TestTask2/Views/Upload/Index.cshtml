@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Upload Trial Balance";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-controller="Upload" asp-action="Upload" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="file">Выберите Excel-файл для загрузки:</label>
+                <input type="file" name="file" class="form-control" />
+            </div>
+            <br />
+            <button type="submit" class="btn btn-primary">Загрузить</button>
+        </form>
+    </div>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info mt-3">
+        @TempData["Message"]
+    </div>
+}
+

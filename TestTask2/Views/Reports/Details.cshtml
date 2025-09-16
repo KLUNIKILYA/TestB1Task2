@@ -1,0 +1,67 @@
+﻿@model TestTask2.Models.ReportViewModel
+
+@{
+    ViewData["Title"] = "Оборотно-сальдовая ведомость";
+}
+
+<div>
+    <h4>@Model.BankName</h4>
+    <hr />
+    <h5>Оборотная ведомость по балансовым счетам</h5>
+    <h6>@Model.Period</h6>
+</div>
+<br />
+
+<table class="table table-bordered">
+    <thead class="text-center">
+        <tr>
+            <th rowspan="2" style="vertical-align: middle;">Б/сч</th>
+            <th colspan="2">Входящее сальдо</th>
+            <th colspan="2">Обороты</th>
+            <th colspan="2">Исходящее сальдо</th>
+        </tr>
+        <tr>
+            <th>Актив</th>
+            <th>Пассив</th>
+            <th>Дебет</th>
+            <th>Кредит</th>
+            <th>Актив</th>
+            <th>Пассив</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var row in Model.Rows)
+        {
+            if (row.IsClass)
+            {
+                <tr class="table-secondary">
+                    <td colspan="7"><strong>@row.AccountName</strong></td>
+                </tr>
+            }
+            else if (row.IsSummary)
+            {
+                <tr>
+                    <td><strong>@row.AccountNumber</strong></td>
+                    <td class="text-end"><strong>@row.OpeningBalanceActive.ToString("N2")</strong></td>
+                    <td class="text-end"><strong>@row.OpeningBalancePassive.ToString("N2")</strong></td>
+                    <td class="text-end"><strong>@row.TurnoverDebit.ToString("N2")</strong></td>
+                    <td class="text-end"><strong>@row.TurnoverCredit.ToString("N2")</strong></td>
+                    <td class="text-end"><strong>@row.ClosingBalanceActive.ToString("N2")</strong></td>
+                    <td class="text-end"><strong>@row.ClosingBalancePassive.ToString("N2")</strong></td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td>@row.AccountNumber</td>
+                    <td class="text-end">@row.OpeningBalanceActive.ToString("N2")</td>
+                    <td class="text-end">@row.OpeningBalancePassive.ToString("N2")</td>
+                    <td class="text-end">@row.TurnoverDebit.ToString("N2")</td>
+                    <td class="text-end">@row.TurnoverCredit.ToString("N2")</td>
+                    <td class="text-end">@row.ClosingBalanceActive.ToString("N2")</td>
+                    <td class="text-end">@row.ClosingBalancePassive.ToString("N2")</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

@@ -1,0 +1,26 @@
+﻿@using TestTask2.Models
+@model IEnumerable<ReportIndexViewModel>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Название банка</th>
+            <th>Период</th>
+            <th>Дата загрузки</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var file in Model)
+        {
+            <tr>
+                <td>@file.BankName</td>
+                <td>@file.Period</td>
+                <td>@file.LoadDate</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@file.Id" class="btn btn-info btn-sm">Просмотреть</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
